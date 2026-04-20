@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣 ETF 投資報酬率比較</title>
+    <meta name="description" content="比較台灣熱門 ETF 的近一年投資報酬率走勢。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="title-section">
+                <h1>台灣熱門 ETF 報酬率比較</h1>
+                <p>比較不同時間區間的累積投資報酬率 (包含除權息)</p>
+            </div>
+            <button id="downloadBtn" class="primary-btn" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                下載比較資料 (CSV)
+            </button>
+        </header>
+
+        <!-- Timeframe Selector -->
+        <div class="timeframe-selector">
+            <button class="time-btn" data-months="1">近一個月</button>
+            <button class="time-btn" data-months="3">近三個月</button>
+            <button class="time-btn" data-months="6">近六個月</button>
+            <button class="time-btn active" data-months="12">近一年</button>
+        </div>
+
+        <main>
+            <div class="glass-panel chart-container">
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="spinner"></div>
+                    <p>正在載入資料...</p>
+                </div>
+                <canvas id="roiChart"></canvas>
+            </div>
+
+            <div class="stats-grid" id="statsGrid">
+                <!-- 數據卡片將由 JS 動態生成 -->
+            </div>
+        </main>
+        
+        <footer>
+            <p>資料來源：Yahoo Finance (延遲資料) | 僅供參考，不構成投資建議。</p>
+        </footer>
+    </div>
+</body>
+</html>
